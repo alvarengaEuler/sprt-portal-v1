@@ -1,19 +1,26 @@
-// Textos entre [colchetes] ainda precisam do conteúdo real.
+import type { BrandIconName } from "@/components/icons";
+import type { Localized } from "@/i18n";
+
 export const site = {
   name: "Euler Alvarenga",
-  tagline: "SaaS, IA e apps mobile e web.",
-  description:
-    "Euler Alvarenga cria SaaS, produtos com IA e apps mobile e web. Conheça os projetos, o que deu certo e o que falhou.",
   url: "https://euleralvarenga.com",
   github: "https://github.com/alvarengaEuler",
-  linkedin: "https://www.linkedin.com/in/euler-alvarenga-b9704467/",
 };
 
-export const latestVideo: { title: string; href?: string } = {
-  title: "[Título do seu vídeo]",
+// Sem href, o ícone aparece apagado e não é clicável.
+export const socials: { name: string; icon: BrandIconName; href?: string }[] = [
+  { name: "Instagram", icon: "instagram" },
+  { name: "X", icon: "x" },
+  { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/euler-alvarenga-b9704467/" },
+  { name: "YouTube", icon: "youtube" },
+];
+
+// Textos entre [colchetes] ainda precisam do conteúdo real.
+export const latestVideo: { title: Localized; href?: string } = {
+  title: { pt: "[Título do seu vídeo]", en: "[Your video title]" },
 };
 
-export const writing: { title: string; href?: string }[] = [
-  { title: "Blog no Hashnode", href: "https://alvarenga.hashnode.dev/" },
-  { title: "[Título de um texto em destaque]" },
+export const writing: { title: Localized; href?: string }[] = [
+  { title: { pt: "Blog no Hashnode", en: "Blog on Hashnode" }, href: "https://alvarenga.hashnode.dev/" },
+  { title: { pt: "[Título de um texto em destaque]", en: "[Title of a featured post]" } },
 ];

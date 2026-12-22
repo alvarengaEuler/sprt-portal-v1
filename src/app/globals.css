@@ -1,15 +1,20 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --breakpoint-*: initial;
   --breakpoint-sm: 37.5rem; /* 600px: cards em duas colunas */
-  --breakpoint-lg: 62.5rem; /* 1000px: página em duas colunas */
+  --breakpoint-lg: 67.5rem; /* 1080px: página em duas colunas */
 
+  --color-paper: #ffffff;
   --color-ink: #121212;
-  --color-body: #5c5c5c;
+  --color-body: #565656;
   --color-muted: #6e6e6e;
   --color-line: #dedede;
   --color-slot: #efefef;
+  --color-field: #fafafa;
+  --color-field-line: #cfcfcf;
 }
 
 @theme inline {
@@ -19,8 +24,24 @@
 }
 
 @layer base {
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #1a1a1a;
+    --color-ink: #f2f2f0;
+    --color-body: #b5b5b2;
+    --color-muted: #a0a09d;
+    --color-line: #383838;
+    --color-slot: #262626;
+    --color-field: #242424;
+    --color-field-line: #4a4a4a;
+  }
+
   body {
-    background: #fff;
+    background: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
   }

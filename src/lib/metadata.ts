@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
-
-export const homeTitle = `${site.name} | SaaS, IA e apps mobile e web`;
+import { dictionaries, htmlLang, locales, ogLocale, paths, type Locale, type PageKey } from "@/i18n";
 
 // Nas versões de teste da Vercel, as imagens dos cards vêm da própria versão de teste.
 export const baseUrl =
@@ -9,18 +8,35 @@ export const baseUrl =
     ? `https://${process.env.VERCEL_BRANCH_URL}`
     : site.url;
 
-type Page = { title: string; description: string; path: string };
+export const absoluteUrl = (path: string) => new URL(path, site.url).href;
 
-export function pageMetadata({ title, description, path }: Page): Metadata {
+export function languageAlternates(page: PageKey) {
   return {
-    title,
+    ...Object.fromEntries(locales.map((l) => [htmlLang[l], absoluteUrl(paths[page][l])])),
+    "x-default": absoluteUrl(paths[page].pt),
+  };
+}
+
+export function pageMetadata(page: PageKey, locale: Locale): Metadata {
+  const t = dictionaries[locale];
+  const title = page === "home" ? t.homeTitle : t.timelineTitle;
+  const description = page === "home" ? t.homeDescription : t.timelineDescription;
+  const url = absoluteUrl(paths[page][locale]);
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: page === "home" ? title : `${title} | ${site.name}`,
     description,
-    alternates: { canonical: new URL(path, site.url) },
+    applicationName: site.name,
+    authors: [{ name: site.name, url: site.url }],
+    creator: site.name,
+    alternates: { canonical: url, languages: languageAlternates(page) },
     openGraph: {
       type: "website",
-      locale: "pt_BR",
+      locale: ogLocale[locale],
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
       siteName: site.name,
-      url: new URL(path, site.url),
+      url,
       title,
       description,
     },
