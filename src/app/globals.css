@@ -15,6 +15,7 @@
   --color-slot: #efefef;
   --color-field: #fafafa;
   --color-field-line: #cfcfcf;
+  --color-danger: #a82f2a;
 }
 
 @theme inline {
@@ -38,6 +39,7 @@
     --color-slot: #262626;
     --color-field: #242424;
     --color-field-line: #4a4a4a;
+    --color-danger: #f59a95;
   }
 
   body {

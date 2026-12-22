@@ -98,3 +98,18 @@ export function BemzinhoArt({ locale }: ArtProps) {
     </Tile>
   );
 }
+
+const textTiles = {
+  "text-green": "bg-[#a9e3c4] text-[#10261c]",
+  "text-blue": "bg-[#16244f] text-[#e3eaff]",
+  "text-sand": "bg-[#f3ece5] text-[#2a1c14]",
+  "text-dark": "bg-[#0d1110] text-[#f2f5f3]",
+};
+
+export function TextArt({ title, tone }: { title: string; tone: keyof typeof textTiles }) {
+  return (
+    <div className={`flex h-full items-end p-[6cqw] ${textTiles[tone]}`}>
+      <p className="line-clamp-3 text-[11cqw] leading-[1.05] font-semibold tracking-[-0.05em] break-words">{title}</p>
+    </div>
+  );
+}
