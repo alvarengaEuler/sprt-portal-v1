@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
 import { site } from "@/data/site";
+import { baseUrl, homeTitle } from "@/lib/metadata";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -20,9 +21,15 @@ const dejavuMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: site.name, template: `%s · ${site.name}` },
-  description: site.tagline,
+  metadataBase: new URL(baseUrl),
+  title: { default: homeTitle, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
 };
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({
   children,

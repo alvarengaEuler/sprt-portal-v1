@@ -19,7 +19,7 @@ export function StatusBar() {
       className="flex h-[9px] overflow-hidden rounded-full"
     >
       {used.map((key) => (
-        <span key={key} className={statuses[key].dot} style={{ flexGrow: statusCounts[key] }} />
+        <span key={key} style={{ flexGrow: statusCounts[key], backgroundColor: statuses[key].color }} />
       ))}
     </span>
   );

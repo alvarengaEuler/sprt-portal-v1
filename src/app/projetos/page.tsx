@@ -3,11 +3,12 @@ import Link from "next/link";
 import { hitRateLabel, SampleNotice, StatusBar, statsSummary } from "@/components/project-stats";
 import { projectsByYear, statusCounts, statuses, statusKeys } from "@/data/projects";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Quantas vezes eu já falhei",
-  description: "Tudo o que já criei, do mais novo ao mais antigo.",
-};
+const title = "Quantas vezes eu já falhei";
+const description = "Tudo o que já criei, do mais novo ao mais antigo: SaaS, apps mobile e web, com o que deu certo e o que falhou.";
+
+export const metadata: Metadata = pageMetadata({ title, description, path: "/projetos" });
 
 export default function ProjectsPage() {
   return (
@@ -16,7 +17,7 @@ export default function ProjectsPage() {
         ← {site.name}
       </Link>
       <h1 className="mt-[18px] mb-2.5 text-[34px] leading-10 tracking-[-0.025em] text-balance">
-        Quantas vezes eu já falhei
+        {title}
       </h1>
       <p className="mb-6 text-lg leading-[27px] text-pretty text-[#555] italic">
         Tudo o que já criei, do mais novo ao mais antigo.
@@ -30,7 +31,7 @@ export default function ProjectsPage() {
       <ul className="text-label mt-3 flex flex-wrap gap-x-[18px] gap-y-1.5 text-body">
         {statusKeys.map((key) => (
           <li key={key} className="flex items-center gap-[7px] whitespace-nowrap">
-            <span aria-hidden="true" className={`size-2 rounded-full ${statuses[key].dot}`} />
+            <span aria-hidden="true" className="size-2 rounded-full" style={{ backgroundColor: statuses[key].color }} />
             {statuses[key].label} {statusCounts[key]}
           </li>
         ))}
@@ -49,7 +50,7 @@ export default function ProjectsPage() {
                 const status = statuses[project.status];
                 return (
                   <li key={project.name} className="flex gap-3.5">
-                    <span aria-hidden="true" className={`mt-2 size-[11px] shrink-0 rounded-full ${status.dot}`} />
+                    <span aria-hidden="true" className="mt-2 size-[11px] shrink-0 rounded-full" style={{ backgroundColor: status.color }} />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                         <h3 className="text-[19px] leading-[27px] font-medium tracking-[-0.02em]">{project.name}</h3>
