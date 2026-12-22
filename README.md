@@ -5,7 +5,7 @@ A versão anterior está na branch `site-antigo`.
 
 ## Rodar
 
-Requer Node.js 20.9 ou mais novo.
+Requer Node.js 22, a mesma versão pedida à Vercel em `package.json`.
 
 ```bash
 npm install
