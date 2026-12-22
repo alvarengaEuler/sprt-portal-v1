@@ -7,7 +7,7 @@ import { getContent } from "@/lib/content";
 import { absoluteUrl } from "@/lib/metadata";
 import { youtubeCover } from "@/lib/youtube";
 import { ExternalLink } from "./external-link";
-import { BrandIcon, ExternalArrow } from "./icons";
+import { BrandIcon, ExternalArrow, RightArrow } from "./icons";
 import { Newsletter } from "./newsletter";
 import { BemzinhoArt, LauddeArt, LinkForestArt, TextArt, WhatsAppLinkArt, ZapBussArt } from "./project-art";
 import { ProjectCard } from "./project-card";
@@ -137,8 +137,10 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </header>
 
         <main id="projects" tabIndex={-1} className="outline-none lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <h2 className="sr-only">{t.projects}</h2>
-          <ul className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2">
+          <h2 className="mb-2 text-xl leading-7 font-semibold tracking-[-0.02em] text-balance sm:sr-only">
+            {t.projects}
+          </h2>
+          <ul className="grid grid-cols-1 gap-x-5 sm:grid-cols-2 sm:gap-y-7">
             {content.projects.map((project, index) => (
               <ProjectCard
                 key={project.id}
@@ -156,14 +158,15 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
         <aside className="flex flex-col gap-8">
           {video.title[locale] && (
-            <section>
+            // No celular o vídeo é só uma linha, e some enquanto não tiver link.
+            <section className={video.href ? undefined : "max-sm:hidden"}>
               <SectionTitle>{t.latestVideo}</SectionTitle>
               <Row
                 locale={locale}
                 title={video.title[locale]}
                 action={t.watch}
                 href={video.href}
-                className="pt-[18px] pb-2.5"
+                className="py-3 sm:pt-[18px] sm:pb-2.5"
               />
               {cover ? (
                 // O título acima já é o link; a capa repete o mesmo destino só para o mouse.
@@ -173,13 +176,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
                   rel="noopener noreferrer"
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="block overflow-hidden rounded-lg border border-line"
+                  className="hidden overflow-hidden rounded-lg border border-line sm:block"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={cover} alt="" loading="lazy" className="aspect-video w-full object-cover" />
                 </a>
               ) : (
-                <div className="text-label flex aspect-video items-center justify-center rounded-lg border border-line bg-slot text-body">
+                <div className="text-label hidden aspect-video items-center justify-center rounded-lg border border-line bg-slot text-body sm:flex">
                   {t.videoCover}
                 </div>
               )}
@@ -190,9 +193,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
           {writing.length > 0 && (
             <section>
               <SectionTitle>{t.writing}</SectionTitle>
-              <ul className="pt-2">
+              <ul className="sm:pt-2">
                 {writing.map((item) => (
-                  <li key={item.id} className="-mx-2 rounded-[10px] border-line px-2 not-first:border-t">
+                  <li key={item.id} className="-mx-2 rounded-[10px] border-line px-2 sm:not-first:border-t">
                     <Row locale={locale} title={item.title[locale]} action={t.read} href={item.href} className="py-3" />
                   </li>
                 ))}
@@ -206,7 +209,11 @@ export async function HomePage({ locale }: { locale: Locale }) {
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-label border-b border-line pb-3 tracking-widest text-muted uppercase">{children}</h2>;
+  return (
+    <h2 className="text-xl leading-7 font-semibold tracking-[-0.02em] sm:border-b sm:border-line sm:pb-3 sm:font-mono sm:text-[0.71875rem] sm:leading-[1.1875rem] sm:font-normal sm:tracking-widest sm:text-muted sm:uppercase">
+      {children}
+    </h2>
+  );
 }
 
 type RowProps = { locale: Locale; title: string; action: string; href?: string; className: string };
@@ -216,8 +223,15 @@ function Row({ locale, title, action, href, className }: RowProps) {
     <>
       <span className="text-item">{title}</span>
       <span className="text-label flex items-center leading-[1.625rem] whitespace-nowrap text-muted">
-        {action}
-        {href && <ExternalArrow />}
+        <span className={`items-center ${href ? "hidden sm:flex" : "flex"}`}>
+          {action}
+          {href && <ExternalArrow />}
+        </span>
+        {href && (
+          <span className="sm:hidden">
+            <RightArrow />
+          </span>
+        )}
       </span>
     </>
   );
