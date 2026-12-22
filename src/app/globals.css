@@ -1,80 +1,47 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 37.5rem; /* 600px: cards em duas colunas */
+  --breakpoint-lg: 62.5rem; /* 1000px: página em duas colunas */
 
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+  --color-ink: #121212;
+  --color-body: #5c5c5c;
+  --color-muted: #6e6e6e;
+  --color-line: #dedede;
+  --color-slot: #efefef;
+}
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-
-    --primary: 220.9 39.3% 11%;
-    --primary-foreground: 210 20% 98%;
-
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 71.4% 4.1%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-
-    --primary: 210 20% 98%;
-    --primary-foreground: 220.9 39.3% 11%;
-
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
-  }
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-dejavu-mono), Menlo, Consolas, monospace;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
   body {
-    @apply bg-background text-foreground;
+    background: #fff;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
 }
 
-.print-force-new-page {
-  page-break-before: always;
+/* Texto dos títulos de listas e cards */
+@utility text-item {
+  font-size: 1.0625rem;
+  line-height: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Legendas monoespaçadas */
+@utility text-label {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  line-height: 1.1875rem;
 }

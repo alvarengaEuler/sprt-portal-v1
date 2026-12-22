@@ -1,71 +1,25 @@
-This project is based on BartoszJarocki great job 
+# Site de Euler Alvarenga
 
-his github profile can be found at: 
+Site pessoal sobre SaaS, IA e apps, feito com Next.js 16, React 19 e Tailwind CSS 4.
+A versão anterior está na branch `site-antigo`.
 
-[BartoszJarocki](https://github.com/BartoszJarocki/) Github
+## Rodar
 
-# Minimalist CV [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBartoszJarocki%2Fcv)
+Requer Node.js 20.9 ou mais novo.
 
-Simple web app that renders minimalist CV with print-friendly layout.
-
-Built with Next.js and shadcn/ui, deployed on Vercel.
-
-# Features
-
-- Setup only takes a few minutes [single config file](./src/data/resume-data.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/ui, TailwindCss
-- Auto generated Layout
-- Responsive for different devices
-- Optimized for Next.js and Vercel
-
-# Getting Started Locally
-
-1. Clone this repository to your local machine:
-
-   ```bash
-   git clone https://github.com/BartoszJarocki/cv.git
-   ```
-
-2. Move to the cloned directory
-
-   ```bash
-   cd cv
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   yarn install
-   ```
-
-4. Start the local Server:
-
-   ```bash
-   yarn dev
-   ```
-
-5. Open the [Config file](./src/data/resume-data.tsx) and make changes
-
-# Run with Docker
-
-Build the container
-
-```
-docker compose build
+```bash
+npm install
+npm run dev
 ```
 
-Run the container
+O site abre em http://localhost:3000.
 
-```
-docker compose up -d
-```
+## Onde editar
 
-Stop the Container
+- `src/data/projects.ts`: projetos e status da timeline. O widget da página inicial usa a mesma lista.
+- `src/data/site.ts`: nome, redes, vídeo e textos.
+- `src/app/page.tsx`: cards da página inicial.
+- `src/components/project-art.tsx`: ilustrações dos cards.
+- `src/app/actions.ts`: inscrição na newsletter, ainda sem serviço de envio.
 
-```
-docker compose down 
-```
-
-# License
-
-[MIT](https://choosealicense.com/licenses/mit/)
+Textos entre `[colchetes]` são espaços à espera do conteúdo real.

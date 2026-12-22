@@ -1,41 +1,38 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/react";
-import { Inter } from "next/font/google";
-
+import { Geist, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
+import { site } from "@/data/site";
 import "./globals.css";
-import React from "react";
 
-import { ThemeProvider } from "@/components/ui/theme-provider";
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
+});
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+
+const dejavuMono = localFont({
+  src: "../fonts/dejavu-mono-400.woff2",
+  weight: "400",
+  variable: "--font-dejavu-mono",
+});
 
 export const metadata: Metadata = {
-  title: "Euler Alvarenga WebSite",
-  description: "Sejam bem-vindos",
+  title: { default: site.name, template: `%s · ${site.name}` },
+  description: site.tagline,
 };
-
-// If loading a variable font, you don't need to specify the font weight
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.className}>
-      <body>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-      </body>
-      <Analytics />
+    <html
+      lang="pt-BR"
+      className={`${newsreader.variable} ${geist.variable} ${dejavuMono.variable}`}
+    >
+      <body className="font-serif">{children}</body>
     </html>
   );
 }

@@ -1,202 +1,89 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { CommandMenu } from "@/components/command-menu";
-import { Metadata } from "next";
-import { Section } from "@/components/ui/section";
-import { GlobeIcon, MailIcon, PhoneIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { RESUME_DATA } from "@/data/resume-data";
+import { ExternalArrow, GitHubIcon, LinkedInIcon } from "@/components/icons";
+import { Newsletter } from "@/components/newsletter";
+import { BemzinhoArt, LauddeArt, LinkForestArt, WhatsAppLinkArt, ZapBussArt } from "@/components/project-art";
 import { ProjectCard } from "@/components/project-card";
+import { ProjectsWidget } from "@/components/projects-widget";
+import { latestVideo, site, writing } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: `${RESUME_DATA.name} | ${RESUME_DATA.about}`,
-  description: RESUME_DATA.summary,
-};
-
-export default function Page() {
+export default function Home() {
   return (
-    <main className="container relative mx-auto scroll-my-12 overflow-auto p-4 print:p-12 md:p-16">
-      <section className="mx-auto w-full max-w-2xl space-y-8 bg-white dark:bg-background print:space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex-1 space-y-1.5">
-            <h1 className="text-2xl font-bold  ">{RESUME_DATA.name}</h1>
-            <p className="max-w-md text-pretty font-mono text-sm text-muted-foreground">
-              {RESUME_DATA.about}
-            </p>
-            <p className="max-w-md items-center text-pretty font-mono text-xs text-muted-foreground">
-              <a
-                className="inline-flex gap-x-1.5 align-baseline leading-none hover:underline"
-                href={RESUME_DATA.locationLink}
-                target="_blank"
-              >
-                <GlobeIcon className="size-3" />
-                {RESUME_DATA.location}
-              </a>
-            </p>
-            <div className="flex gap-x-1 pt-1 font-mono text-sm text-muted-foreground print:hidden">
-              {RESUME_DATA.contact.email ? (
-                <Button
-                  className="size-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={`mailto:${RESUME_DATA.contact.email}`}>
-                    <MailIcon className="size-4" />
-                  </a>
-                </Button>
-              ) : null}
-              {RESUME_DATA.contact.tel ? (
-                <Button
-                  className="size-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={`tel:${RESUME_DATA.contact.tel}`}>
-                    <PhoneIcon className="size-4" />
-                  </a>
-                </Button>
-              ) : null}
-              {RESUME_DATA.contact.social.map((social) => (
-                <Button
-                  key={social.name}
-                  className="size-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={social.url}>
-                    <social.icon className="size-4" />
-                  </a>
-                </Button>
-              ))}
-            </div>
-            <div className="hidden flex-col gap-x-1 font-mono text-sm text-muted-foreground print:flex">
-              {RESUME_DATA.contact.email ? (
-                <a href={`mailto:${RESUME_DATA.contact.email}`}>
-                  <span className="underline">{RESUME_DATA.contact.email}</span>
-                </a>
-              ) : null}
-              {RESUME_DATA.contact.tel ? (
-                <a href={`tel:${RESUME_DATA.contact.tel}`}>
-                  <span className="underline">{RESUME_DATA.contact.tel}</span>
-                </a>
-              ) : null}
-            </div>
-          </div>
-
-          <Avatar className="size-28">
-            <AvatarImage alt={RESUME_DATA.name} src={RESUME_DATA.avatarUrl} />
-            <AvatarFallback>{RESUME_DATA.initials}</AvatarFallback>
-          </Avatar>
+    <div className="mx-auto grid grid-cols-1 max-w-[680px] gap-9 px-5 pt-7 pb-14 sm:gap-11 sm:px-8 sm:pt-11 sm:pb-16 lg:max-w-[1188px] lg:grid-cols-[minmax(0,380fr)_minmax(0,679fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(40px,4.5vw,65px)] lg:gap-y-16">
+      <header className="flex items-center gap-[18px]">
+        <div className="text-label flex size-16 shrink-0 items-center justify-center rounded-full bg-slot text-body">
+          foto
         </div>
-        <Section>
-          <h2 className="text-xl font-bold">About</h2>
-          <p className="text-pretty font-mono text-sm text-muted-foreground">
-            {RESUME_DATA.summary}
-          </p>
-        </Section>
-        <Section>
-          <h2 className="text-xl font-bold">Work Experience</h2>
-          {RESUME_DATA.work.map((work) => {
-            return (
-              <Card key={work.company}>
-                <CardHeader>
-                  <div className="flex items-center justify-between gap-x-2 text-base">
-                    <h3 className="inline-flex items-center justify-center gap-x-1 font-semibold leading-none">
-                      <a className="hover:underline" href={work.link}>
-                        {work.company}
-                      </a>
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[25px] leading-[30px] tracking-[-0.02em]">{site.name}</h1>
+          <p className="mt-[3px] text-[15.5px] leading-[21px] text-pretty text-[#555] italic">{site.tagline}</p>
+        </div>
+        <nav aria-label="Redes" className="-mr-[13px] flex self-start text-[#757575]">
+          <a href={site.github} aria-label="GitHub" className="flex size-11 items-center justify-center hover:text-ink">
+            <GitHubIcon />
+          </a>
+          <a href={site.linkedin} aria-label="LinkedIn" className="flex size-11 items-center justify-center hover:text-ink">
+            <LinkedInIcon />
+          </a>
+        </nav>
+      </header>
 
-                      <span className="inline-flex gap-x-1">
-                        {work.badges.map((badge) => (
-                          <Badge
-                            variant="secondary"
-                            className="align-middle text-xs"
-                            key={badge}
-                          >
-                            {badge}
-                          </Badge>
-                        ))}
-                      </span>
-                    </h3>
-                    <div className="text-sm tabular-nums text-gray-500">
-                      {work.start} - {work.end ?? "Present"}
-                    </div>
-                  </div>
+      <main className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <h2 className="sr-only">Projetos</h2>
+        <ul className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2">
+          <ProjectCard featured title="Laudde Vet" description="SaaS para gerenciar laudos veterinários" href="https://laudde-vet.vercel.app" icon="clipboard" art={<LauddeArt />} />
+          <ProjectCard title="WhatsApp Link" tag="BETA" description="link direto com mensagem" href="https://wp-link.vercel.app" icon="message" art={<WhatsAppLinkArt />} />
+          <ProjectCard title="Zap Buss" description="horários de ônibus da sua cidade" href="https://zapbuss.vercel.app" icon="bus" art={<ZapBussArt />} />
+          <ProjectCard title="Link Forest" description="microblog para criar florestas de links" href="https://link-forest.vercel.app" icon="tree" art={<LinkForestArt />} />
+          <ProjectCard title="Bemzinho" description="app para o Dia dos Namorados" href="https://bemzinho.vercel.app" icon="heart" art={<BemzinhoArt />} />
+        </ul>
+      </main>
 
-                  <h4 className="font-mono text-sm leading-none">
-                    {work.title}
-                  </h4>
-                </CardHeader>
-                <CardContent className="mt-2 text-xs">
-                  {work.description}
-                </CardContent>
-              </Card>
-            );
-          })}
-        </Section>
-        <Section>
-          <h2 className="text-xl font-bold">Education</h2>
-          {RESUME_DATA.education.map((education) => {
-            return (
-              <Card key={education.school}>
-                <CardHeader>
-                  <div className="flex items-center justify-between gap-x-2 text-base">
-                    <h3 className="font-semibold leading-none">
-                      {education.school}
-                    </h3>
-                    <div className="text-sm tabular-nums text-gray-500">
-                      {education.start} - {education.end}
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="mt-2">{education.degree}</CardContent>
-              </Card>
-            );
-          })}
-        </Section>
-        <Section>
-          <h2 className="text-xl font-bold">Skills</h2>
-          <div className="flex flex-wrap gap-1">
-            {RESUME_DATA.skills.map((skill) => {
-              return <Badge key={skill}>{skill}</Badge>;
-            })}
+      <aside className="flex flex-col gap-8">
+        <section>
+          <SectionTitle>Último vídeo</SectionTitle>
+          <Row title={latestVideo.title} action="assistir" href={latestVideo.href} className="pt-[18px] pb-2.5" />
+          <div className="text-label flex aspect-video items-center justify-center rounded-lg border border-line bg-slot text-body">
+            capa do vídeo
           </div>
-        </Section>
+        </section>
+        <ProjectsWidget />
+        <Newsletter />
+        <section>
+          <SectionTitle>Textos</SectionTitle>
+          <ul className="pt-2">
+            {writing.map((item) => (
+              <li key={item.title} className="-mx-2 rounded-[10px] border-line px-2 not-first:border-t">
+                <Row title={item.title} action="ler" href={item.href} className="py-3" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  );
+}
 
-        <Section className="print-force-new-page scroll-mb-16">
-          <h2 className="text-xl font-bold">Projects</h2>
-          <div className="-mx-3 grid grid-cols-1 gap-3 print:grid-cols-3 print:gap-2 md:grid-cols-2 lg:grid-cols-3">
-            {RESUME_DATA.projects.map((project) => {
-              return (
-                <ProjectCard
-                  key={project.title}
-                  title={project.title}
-                  description={project.description}
-                  tags={project.techStack}
-                  link={"link" in project ? project.link.href : undefined}
-                />
-              );
-            })}
-          </div>
-        </Section>
-      </section>
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-label border-b border-line pb-3 tracking-widest text-muted uppercase">{children}</h2>
+  );
+}
 
-      <CommandMenu
-        links={[
-          {
-            url: RESUME_DATA.personalWebsiteUrl,
-            title: "Personal Website",
-          },
-          ...RESUME_DATA.contact.social.map((socialMediaLink) => ({
-            url: socialMediaLink.url,
-            title: socialMediaLink.name,
-          })),
-        ]}
-      />
-    </main>
+type RowProps = { title: string; action: string; href?: string; className: string };
+
+function Row({ title, action, href, className }: RowProps) {
+  const content = (
+    <>
+      <span className="text-item">{title}</span>
+      <span className="text-label flex items-center leading-[1.625rem] whitespace-nowrap text-muted">
+        {action}
+        {href && <ExternalArrow />}
+      </span>
+    </>
+  );
+  const classes = `flex items-start justify-between gap-4 ${className}`;
+  return href ? (
+    <a href={href} className={`${classes} decoration-line underline-offset-4 hover:underline`}>{content}</a>
+  ) : (
+    <div className={classes}>{content}</div>
   );
 }
