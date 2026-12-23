@@ -1,59 +1,62 @@
-import {
-  Card,
-  CardHeader,
-  CardContent,
-  CardDescription,
-  CardTitle,
-} from "./ui/card";
-import { Badge } from "./ui/badge";
+import type { ReactNode } from "react";
+import type { Locale } from "@/i18n";
+import { ExternalLink } from "./external-link";
+import { ExternalArrow, Icon, RightArrow, type LineIconName } from "./icons";
 
-interface Props {
+type Props = {
   title: string;
   description: string;
-  tags: readonly string[];
-  link?: string;
-}
+  href: string;
+  icon: LineIconName;
+  locale: Locale;
+  art: ReactNode;
+  tag?: string;
+  featured?: boolean;
+};
 
-export function ProjectCard({ title, description, tags, link }: Props) {
+/** No celular é uma linha de lista; a partir de 600px, um card com ilustração. */
+export function ProjectCard({ title, description, href, icon, locale, art, tag, featured }: Props) {
   return (
-    <Card className="flex flex-col overflow-hidden border border-muted p-3">
-      <CardHeader className="">
-        <div className="space-y-1">
-          <CardTitle className="text-base">
-            {link ? (
-              <a
-                href={link}
-                target="_blank"
-                className="inline-flex items-center gap-1 hover:underline"
-              >
-                {title}{" "}
-                <span className="size-1 rounded-full bg-green-500"></span>
-              </a>
-            ) : (
-              title
+    <li className={featured ? "sm:col-span-2" : undefined}>
+      <ExternalLink
+        href={href}
+        locale={locale}
+        className="group flex items-center justify-between gap-4 rounded-lg py-3 sm:block sm:py-0"
+      >
+        <div
+          aria-hidden="true"
+          className="@container relative hidden aspect-[1.91] overflow-hidden rounded-lg font-sans sm:block"
+        >
+          {art}
+          <div className="absolute inset-0 rounded-lg border border-black/12 transition-colors group-hover:border-black/40 dark:border-white/12 dark:group-hover:border-white/40" />
+        </div>
+        <div className="min-w-0 text-pretty">
+          <div className="inline items-center gap-2 sm:mt-2.5 sm:flex sm:pl-0.5">
+            {featured && (
+              <span aria-hidden="true" className="mr-2 text-[15px] sm:hidden">
+                📌
+              </span>
             )}
-          </CardTitle>
-          <div className="hidden font-mono text-xs underline print:visible">
-            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
-          </div>
-          <CardDescription className="font-mono text-xs">
+            <span className="hidden sm:block">
+              <Icon name={icon} />
+            </span>
+            <h3 className="inline text-lg leading-[1.625rem] font-medium tracking-[-0.02em]">{title}</h3>
+            {tag && (
+              <span className="text-label tracking-wider text-[#2f7a46] max-sm:ml-1.5 dark:text-[#7fe0ac]">{tag}</span>
+            )}
+          </div>{" "}
+          <p className="inline text-base leading-[1.625rem] text-muted max-sm:before:content-['('] max-sm:after:content-[')'] sm:mt-0.5 sm:block sm:pl-0.5 sm:font-mono sm:text-[0.71875rem] sm:leading-[1.1875rem]">
             {description}
-          </CardDescription>
+            <span className="hidden whitespace-nowrap sm:inline">
+              {"\u2060"}
+              <ExternalArrow />
+            </span>
+          </p>
         </div>
-      </CardHeader>
-      <CardContent className="mt-auto flex">
-        <div className="mt-2 flex flex-wrap gap-1">
-          {tags.map((tag) => (
-            <Badge
-              className="px-1 py-0 text-[10px]"
-              variant="secondary"
-              key={tag}
-            >
-              {tag}
-            </Badge>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+        <span className="shrink-0 text-muted sm:hidden">
+          <RightArrow />
+        </span>
+      </ExternalLink>
+    </li>
   );
 }

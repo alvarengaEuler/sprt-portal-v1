@@ -1,71 +1,44 @@
-This project is based on BartoszJarocki great job 
+# Site de Euler Alvarenga
 
-his github profile can be found at: 
+Site pessoal sobre SaaS, IA e apps, feito com Next.js 16, React 19 e Tailwind CSS 4.
+A versão anterior está na branch `site-antigo`.
 
-[BartoszJarocki](https://github.com/BartoszJarocki/) Github
+## Rodar
 
-# Minimalist CV [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBartoszJarocki%2Fcv)
+Requer Node.js 22, a mesma versão pedida à Vercel em `package.json`.
 
-Simple web app that renders minimalist CV with print-friendly layout.
-
-Built with Next.js and shadcn/ui, deployed on Vercel.
-
-# Features
-
-- Setup only takes a few minutes [single config file](./src/data/resume-data.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/ui, TailwindCss
-- Auto generated Layout
-- Responsive for different devices
-- Optimized for Next.js and Vercel
-
-# Getting Started Locally
-
-1. Clone this repository to your local machine:
-
-   ```bash
-   git clone https://github.com/BartoszJarocki/cv.git
-   ```
-
-2. Move to the cloned directory
-
-   ```bash
-   cd cv
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   yarn install
-   ```
-
-4. Start the local Server:
-
-   ```bash
-   yarn dev
-   ```
-
-5. Open the [Config file](./src/data/resume-data.tsx) and make changes
-
-# Run with Docker
-
-Build the container
-
-```
-docker compose build
+```bash
+npm install
+npm run dev
 ```
 
-Run the container
+O site abre em http://localhost:3000.
 
-```
-docker compose up -d
-```
+## Onde editar
 
-Stop the Container
+- `src/data/projects.ts`: projetos e status da timeline, em português e inglês. O widget da página inicial usa a mesma lista.
+- `/admin`: redes sociais, vídeo, cards de projetos e textos da página inicial, direto no site. Veja a seção abaixo.
+- `src/data/content.ts`: valores iniciais desses mesmos itens, usados até a primeira vez que você salvar no painel.
+- `src/data/site.ts`: nome e endereço do site.
+- `src/i18n/index.ts`: textos da interface e do SEO nos dois idiomas.
+- `src/components/project-art.tsx`: ilustrações dos cards.
+- `src/lib/share-card.tsx`: imagem que aparece ao compartilhar o link no WhatsApp e nas redes.
+- `src/app/actions.ts`: inscrição na newsletter, ainda sem serviço de envio.
 
-```
-docker compose down 
-```
+## Área privada
 
-# License
+O painel fica em `/admin` e só abre depois de configurar um banco de dados e uma senha na Vercel:
 
-[MIT](https://choosealicense.com/licenses/mit/)
+1. No projeto, abra **Storage**, crie um banco **Upstash for Redis** e conecte ao projeto. As variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` são criadas sozinhas.
+2. Em **Settings > Environment Variables**, crie `ADMIN_PASSWORD` com pelo menos 12 caracteres, para Production e Preview.
+3. Publique de novo (**Redeploy**).
+
+A sessão dura 7 dias. Trocar `ADMIN_PASSWORD` e publicar de novo encerra todas as sessões. Depois de 8 tentativas de senha, o endereço de IP espera 15 minutos.
+
+Se a versão de teste e a de produção usam o mesmo banco, salvar em uma muda o conteúdo das duas. A outra mostra a mudança em cerca de uma hora.
+
+Para usar o painel no computador, coloque as três variáveis em `.env.local`, que não vai para o Git.
+
+O português fica em `/` e `/projetos`, e o inglês em `/en` e `/en/projects`.
+
+Textos entre `[colchetes]` são espaços à espera do conteúdo real.
